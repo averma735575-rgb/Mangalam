@@ -25,7 +25,7 @@ export const Footer = () => {
       <div className="footer-newsletter py-10 md:py-12">
         <div className="container">
           <div className="max-w-md">
-            <h3 className="text-2xl font-bold font-display mb-2">Newsletter</h3>
+            <h3 className="mb-2 font-display text-2xl font-bold text-white">Newsletter</h3>
             <p className="text-white/80 text-sm mb-4">
               Subscribe to get exclusive offers and fashion tips!
             </p>
