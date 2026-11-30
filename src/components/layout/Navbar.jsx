@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
+import { categories } from '../../config/siteConfig';
+import { useLocation } from 'react-router-dom';
+
+export const Navbar = () => {
+  const location = useLocation();
+  return (
+    <nav className="site-nav hidden border-b border-[#f0eee8] bg-white sm:block">
+      <div className="container">
+        <div className="flex items-center justify-center gap-2">
+          {categories.map(category => (
+            <div
+              key={category.id}
+              className="relative group"
+            >
+              <Link
+                to={category.path}
+                className={`nav-link px-5 py-[15px] text-sm font-medium transition-colors ${location.pathname.startsWith(category.path) ? 'active' : ''}`}
+              >
+                {category.name}
+                <ChevronDown size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />
+              </Link>
+
+              {/* Dropdown Menu */}
+              <div
+                className="absolute left-0 top-full z-30 mt-0 min-w-52 rounded-b-xl border border-[#eeeae2] bg-white py-2 opacity-0 shadow-xl invisible transition-all duration-200 group-hover:visible group-hover:opacity-100"
+              >
+                {category.subcategories.map((sub, idx) => (
+                  <Link
+                    key={sub.path}
+                    to={sub.path}
+                    className={`block px-5 py-2.5 text-sm text-text-primary transition-colors hover:bg-bg-secondary hover:text-primary ${
+                      idx !== category.subcategories.length - 1 ? 'border-b border-border/50' : ''
+                    }`}
+                  >
+                    {sub.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <Link
+            to="/new-arrivals"
+            className={`nav-link px-5 py-[15px] text-sm font-medium transition-colors ${location.pathname === '/new-arrivals' ? 'active' : ''}`}
+          >
+            New Arrivals
+          </Link>
+
+          <Link
+            to="/offers"
+            className={`nav-link nav-offer px-5 py-[15px] text-sm font-semibold transition-colors ${location.pathname === '/offers' ? 'active' : ''}`}
+          >
+            Special Offers
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
+};
