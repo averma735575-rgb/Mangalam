@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search, Menu } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 
 export const Header = ({ onMenuToggle }) => {
@@ -56,6 +56,16 @@ export const Header = ({ onMenuToggle }) => {
               </button>
             </div>
           </form>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={onMenuToggle}
+            className="rounded-full p-2 text-text-primary transition-colors hover:bg-bg-secondary hover:text-primary sm:hidden"
+            aria-label="Menu"
+            title="Menu"
+          >
+            <Menu size={20} strokeWidth={1.5} />
+          </button>
 
         </div>
       </div>
