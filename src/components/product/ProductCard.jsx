@@ -1,25 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Eye } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import { calculateDiscount } from '../../utils/calculateDiscount';
 import { formatPrice } from '../../utils/formatCurrency';
-import { useWishlist } from '../../hooks/useWishlist';
 import { SafeImage } from '../common/SafeImage';
 
 export const ProductCard = ({ product, onQuickView }) => {
   const [isHovered, setIsHovered] = useState(false);
-  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
-  const inWishlist = isInWishlist(product.id);
   const discount = calculateDiscount(product.originalPrice, product.sellingPrice);
-
-  const toggleWishlist = (e) => {
-    e.preventDefault();
-    if (inWishlist) {
-      removeFromWishlist(product.id);
-    } else {
-      addToWishlist(product);
-    }
-  };
 
   return (
     <Link to={`/product/${product.slug}`}>
@@ -46,28 +34,15 @@ export const ProductCard = ({ product, onQuickView }) => {
           )}
 
           {/* Badges */}
-          <div className="absolute left-3 top-3 flex flex-col gap-2 md:left-4 md:top-4">
+          <div className="absolute bottom-2 left-2 flex flex-col gap-1.5 md:bottom-4 md:left-4 md:gap-2">
             {product.isNewArrival && (
-              <span className="badge badge-new text-[10px] uppercase tracking-wide">New arrival</span>
+              <span className="badge badge-new text-[8px] md:text-[10px] uppercase tracking-wide px-2 py-1 md:px-3 md:py-1">New arrival</span>
             )}
             {discount > 0 && (
-              <span className="badge badge-sale text-[10px] tracking-wide">{discount}% OFF</span>
+              <span className="badge badge-sale text-[9px] md:text-[10px] tracking-wide px-2 py-1 md:px-3 md:py-1">{discount}% OFF</span>
             )}
           </div>
 
-          {/* Wishlist Button - Always Visible */}
-          <button
-            onClick={toggleWishlist}
-            className={`absolute right-3 top-3 rounded-full p-2.5 shadow-sm transition-all duration-300 md:right-4 md:top-4 ${
-              inWishlist
-                ? 'bg-discount text-white'
-                : 'bg-white/90 text-text-primary hover:bg-discount hover:text-white'
-            }`}
-            title={inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
-            aria-label="Wishlist"
-          >
-            <Heart size={18} fill={inWishlist ? 'currentColor' : 'none'} />
-          </button>
 
           {/* Hover Actions */}
           <div className="absolute inset-0 flex items-center justify-center gap-3 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

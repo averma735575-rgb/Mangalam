@@ -121,7 +121,7 @@
   }
 
   .product-image {
-    @apply w-full aspect-[3/4] object-cover bg-white;
+    @apply w-full h-80 md:h-96 object-contain bg-white;
   }
 
   .section-bg {

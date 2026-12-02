@@ -75,9 +75,7 @@ export const Footer = () => {
 
           {/* Shop Links */}
           <FooterSection title="Shop">
-            <FooterLink to="/men">Men</FooterLink>
             <FooterLink to="/women">Women</FooterLink>
-            <FooterLink to="/kids">Kids</FooterLink>
             <FooterLink to="/new-arrivals">New Arrivals</FooterLink>
             <FooterLink to="/offers">Offers</FooterLink>
           </FooterSection>

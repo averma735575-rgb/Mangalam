@@ -7,9 +7,7 @@ import { categories } from '../config/siteConfig';
 import { SafeImage } from '../components/common/SafeImage';
 
 const categoryImages = {
-  men: '/images/products/mens-grey-tshirt-01.jpg',
-  women: '/images/products/pink-lehenga-choli-01.jpg',
-  kids: '/images/products/girls-pink-dress-02.jpg',
+  women: '/images/products/womens-lehenga-magenta-alt.jpg',
 };
 
 const benefits = [
@@ -38,19 +36,19 @@ const CollectionHeading = ({ title, to }) => (
 export const Home = () => (
   <div className="home-page bg-bg-primary">
     <section className="home-hero relative overflow-hidden">
-      <div className="container relative z-10 grid min-h-[520px] grid-cols-1 items-center gap-10 py-12 md:grid-cols-[0.9fr_1.1fr] md:py-16 lg:min-h-[620px]">
-        <div className="max-w-xl py-4 text-white">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90">Mangalam · New season edit</span>
-          <h1 className="mb-5 font-display text-4xl font-semibold leading-[1.08] text-white md:text-6xl lg:text-7xl">Everyday style, <span className="text-[#e6c879]">beautifully</span> yours.</h1>
-          <p className="mb-8 max-w-lg text-base leading-7 text-white/75 md:text-lg">Find pieces for every day and every occasion, for the whole family.</p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/new-arrivals"><Button variant="secondary" size="lg" className="rounded-full px-7">Shop new arrivals <ArrowRight size={17} className="ml-2" /></Button></Link>
-            <Link to="/offers"><Button className="rounded-full border border-white/50 bg-white/5 px-7 text-white hover:bg-white hover:text-primary" size="lg">Explore offers</Button></Link>
+      <div className="container relative z-10 grid min-h-auto grid-cols-1 items-center gap-6 py-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:min-h-[520px] md:py-12 lg:min-h-[620px] lg:py-16">
+        <div className="max-w-xl py-4 text-white order-2 md:order-1">
+          <span className="mb-3 md:mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 md:px-4 md:py-2 text-[8px] md:text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90">Mangalam · New season edit</span>
+          <h1 className="mb-3 md:mb-5 font-display text-2xl md:text-4xl lg:text-6xl font-semibold leading-[1.08] text-white">Everyday style, <span className="text-[#e6c879]">beautifully</span> yours.</h1>
+          <p className="mb-6 md:mb-8 max-w-lg text-sm md:text-base leading-6 md:leading-7 text-white/75 md:text-lg">Discover elegant women's fashion for every day and every special occasion.</p>
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2 md:gap-3">
+            <Link to="/new-arrivals" className="w-full sm:w-auto"><Button variant="secondary" size="lg" className="rounded-full px-5 md:px-7 w-full sm:w-auto text-sm md:text-base">Shop new arrivals <ArrowRight size={16} className="ml-2" /></Button></Link>
+            <Link to="/offers" className="w-full sm:w-auto"><Button className="rounded-full border border-white/50 bg-white/5 px-5 md:px-7 text-white hover:bg-white hover:text-primary w-full sm:w-auto text-sm md:text-base" size="lg">Explore offers</Button></Link>
           </div>
-          <div className="mt-9 flex items-center gap-4 text-xs text-white/70 md:text-sm"><span className="h-px w-10 bg-[#d4af37]" />Fashion for men · women · kids</div>
+          <div className="mt-6 md:mt-9 flex items-center gap-4 text-xs text-white/70 md:text-sm"><span className="h-px w-10 bg-[#d4af37]" />Women's Fashion Collection</div>
         </div>
-        <div className="home-hero-photo relative mx-auto w-full max-w-xl overflow-hidden rounded-[1.5rem] md:rounded-[2rem]">
-          <SafeImage src="/images/products/womens-red-kurta-01.jpg" alt="Model wearing a red traditional kurta" className="h-[350px] w-full object-cover object-top md:h-[480px] lg:h-[530px]" />
+        <div className="home-hero-photo relative mx-auto w-full max-w-xl overflow-hidden rounded-xl md:rounded-[2rem] order-1 md:order-2">
+          <SafeImage src="/images/products/womens-lehenga-pink-banner.jpg" alt="Model wearing a stunning pink lehenga with embroidered coat" className="h-[280px] w-full object-contain object-top sm:h-[350px] md:h-[480px] lg:h-[530px]" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-6 pt-24 text-white md:p-8 md:pt-28">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f0d892]">The festive edit</p><p className="mt-2 font-display text-2xl md:text-3xl">Made for your moments</p>
           </div>
@@ -61,7 +59,7 @@ export const Home = () => (
     </section>
 
     <section className="container section-spacing">
-      <SectionTitle subtitle="A little something for everyone at home.">Find your style</SectionTitle>
+      <SectionTitle subtitle="Explore our curated women's fashion collection.">Find your style</SectionTitle>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 md:gap-7">
         {categories.map((category) => (
           <Link key={category.id} to={category.path}>
@@ -80,9 +78,7 @@ export const Home = () => (
 
     <section className="bg-bg-secondary"><div className="container section-spacing"><SectionTitle subtitle="Fresh finds to make getting dressed feel special.">Just arrived</SectionTitle><ProductGrid products={getNewArrivals()} columns={4} /><div className="mt-9 text-center"><Link to="/new-arrivals"><Button variant="outline" className="rounded-full px-7">View all new arrivals <ArrowRight size={16} className="ml-2" /></Button></Link></div></div></section>
 
-    <section className="container section-spacing"><CollectionHeading title="Men's fashion" to="/men" /><ProductGrid products={getFeaturedProducts().filter((p) => p.category === 'men').slice(0, 4)} columns={4} /></section>
     <section className="bg-bg-secondary"><div className="container section-spacing"><CollectionHeading title="Women's fashion" to="/women" /><ProductGrid products={getFeaturedProducts().filter((p) => p.category === 'women').slice(0, 4)} columns={4} /></div></section>
-    <section className="container section-spacing"><CollectionHeading title="Kids' favourites" to="/kids" /><ProductGrid products={getFeaturedProducts().filter((p) => p.category === 'kids').slice(0, 4)} columns={4} /></section>
     <section className="bg-bg-secondary"><div className="container section-spacing"><SectionTitle subtitle="The pieces our customers come back for.">Best sellers</SectionTitle><ProductGrid products={getBestSellers()} columns={4} /></div></section>
     <section className="container section-spacing"><SectionTitle subtitle="A little more style for a little less.">Offers worth a look</SectionTitle><ProductGrid products={getProductsOnSale()} columns={4} /></section>
 

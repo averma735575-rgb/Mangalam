@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { categories } from '../../config/siteConfig';
@@ -9,7 +8,15 @@ export const Navbar = () => {
   return (
     <nav className="site-nav hidden border-b border-[#f0eee8] bg-white sm:block">
       <div className="container">
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-1 md:gap-3 flex-wrap">
+          {/* Home Link */}
+          <Link
+            to="/"
+            className={`nav-link px-3 md:px-5 py-3 md:py-[15px] text-xs md:text-sm font-medium transition-colors whitespace-nowrap ${location.pathname === '/' ? 'active' : ''}`}
+          >
+            Home
+          </Link>
+
           {categories.map(category => (
             <div
               key={category.id}
@@ -17,21 +24,21 @@ export const Navbar = () => {
             >
               <Link
                 to={category.path}
-                className={`nav-link px-5 py-[15px] text-sm font-medium transition-colors ${location.pathname.startsWith(category.path) ? 'active' : ''}`}
+                className={`nav-link px-3 md:px-5 py-3 md:py-[15px] text-xs md:text-sm font-medium transition-colors whitespace-nowrap ${location.pathname.startsWith(category.path) ? 'active' : ''}`}
               >
                 {category.name}
-                <ChevronDown size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />
+                <ChevronDown size={12} className="opacity-50 group-hover:opacity-100 transition-opacity" />
               </Link>
 
               {/* Dropdown Menu */}
               <div
-                className="absolute left-0 top-full z-30 mt-0 min-w-52 rounded-b-xl border border-[#eeeae2] bg-white py-2 opacity-0 shadow-xl invisible transition-all duration-200 group-hover:visible group-hover:opacity-100"
+                className="absolute left-0 top-full z-30 mt-0 min-w-48 md:min-w-52 rounded-b-xl border border-[#eeeae2] bg-white py-2 opacity-0 shadow-xl invisible transition-all duration-200 group-hover:visible group-hover:opacity-100"
               >
                 {category.subcategories.map((sub, idx) => (
                   <Link
                     key={sub.path}
                     to={sub.path}
-                    className={`block px-5 py-2.5 text-sm text-text-primary transition-colors hover:bg-bg-secondary hover:text-primary ${
+                    className={`block px-4 md:px-5 py-2 md:py-2.5 text-xs md:text-sm text-text-primary transition-colors hover:bg-bg-secondary hover:text-primary ${
                       idx !== category.subcategories.length - 1 ? 'border-b border-border/50' : ''
                     }`}
                   >
@@ -44,16 +51,30 @@ export const Navbar = () => {
 
           <Link
             to="/new-arrivals"
-            className={`nav-link px-5 py-[15px] text-sm font-medium transition-colors ${location.pathname === '/new-arrivals' ? 'active' : ''}`}
+            className={`nav-link px-3 md:px-5 py-3 md:py-[15px] text-xs md:text-sm font-medium transition-colors whitespace-nowrap ${location.pathname === '/new-arrivals' ? 'active' : ''}`}
           >
             New Arrivals
           </Link>
 
           <Link
             to="/offers"
-            className={`nav-link nav-offer px-5 py-[15px] text-sm font-semibold transition-colors ${location.pathname === '/offers' ? 'active' : ''}`}
+            className={`nav-link nav-offer px-3 md:px-5 py-3 md:py-[15px] text-xs md:text-sm font-semibold transition-colors whitespace-nowrap ${location.pathname === '/offers' ? 'active' : ''}`}
           >
-            Special Offers
+            Offers
+          </Link>
+
+          <Link
+            to="/about"
+            className={`nav-link px-3 md:px-5 py-3 md:py-[15px] text-xs md:text-sm font-medium transition-colors whitespace-nowrap ${location.pathname === '/about' ? 'active' : ''}`}
+          >
+            About Us
+          </Link>
+
+          <Link
+            to="/contact"
+            className={`nav-link px-3 md:px-5 py-3 md:py-[15px] text-xs md:text-sm font-medium transition-colors whitespace-nowrap ${location.pathname === '/contact' ? 'active' : ''}`}
+          >
+            Contact Us
           </Link>
         </div>
       </div>

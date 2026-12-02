@@ -2,15 +2,15 @@ export const siteConfig = {
   name: "Mangalam",
   tagline: "Fashion for Everyone",
   logo: "/images/logo/logo.png",
-  owner: "Owner Name",
+  owner: "Arun Kumar Shukla",
   email: "arunkumarshukla22430@gmail.com",
-  phone: "+91-9051721404",
-  whatsapp: "+91-9051721404",
-  address: "Dhekaha to Maidani Road, Near Umadatt School, Rewa, Madhya Pradesh 486001",
+  phone: "+91-9051721405",
+  whatsapp: "+91-9051721405",
+  address: "Mangalam collection, Near Umadatt School, Dhekaha to Maidani Road, Rewa, Madhya Pradesh 486001",
   pincode: "486001",
-  instagram: "https://instagram.com/mangalam.fashion",
-  openingTime: "10:00 AM",
-  closingTime: "9:00 PM",
+  instagram: "https://www.instagram.com/mangalam_collectionn/",
+  openingTime: "10:30 AM",
+  closingTime: "10:00 PM",
   currency: "INR",
   currencySymbol: "₹",
   colors: {
@@ -27,9 +27,7 @@ export const siteConfig = {
 
 export const navigationItems = [
   { name: "Home", path: "/" },
-  { name: "Men", path: "/men" },
   { name: "Women", path: "/women" },
-  { name: "Kids", path: "/kids" },
   { name: "Ethnic Wear", path: "/ethnic-wear" },
   { name: "Western Wear", path: "/western-wear" },
   { name: "New Arrivals", path: "/new-arrivals" },
@@ -39,21 +37,6 @@ export const navigationItems = [
 ];
 
 export const categories = [
-  {
-    id: "men",
-    name: "Men",
-    path: "/men",
-    subcategories: [
-      { name: "Shirts", path: "/men/shirts" },
-      { name: "T-Shirts", path: "/men/t-shirts" },
-      { name: "Jeans", path: "/men/jeans" },
-      { name: "Trousers", path: "/men/trousers" },
-      { name: "Kurtas", path: "/men/kurtas" },
-      { name: "Ethnic Wear", path: "/men/ethnic-wear" },
-      { name: "Casual Wear", path: "/men/casual-wear" },
-      { name: "Formal Wear", path: "/men/formal-wear" },
-    ],
-  },
   {
     id: "women",
     name: "Women",
@@ -67,19 +50,6 @@ export const categories = [
       { name: "Dresses", path: "/women/dresses" },
       { name: "Tops", path: "/women/tops" },
       { name: "Jeans", path: "/women/jeans" },
-    ],
-  },
-  {
-    id: "kids",
-    name: "Kids",
-    path: "/kids",
-    subcategories: [
-      { name: "Boys Clothing", path: "/kids/boys" },
-      { name: "Girls Clothing", path: "/kids/girls" },
-      { name: "T-Shirts", path: "/kids/t-shirts" },
-      { name: "Dresses", path: "/kids/dresses" },
-      { name: "Ethnic Wear", path: "/kids/ethnic-wear" },
-      { name: "Party Wear", path: "/kids/party-wear" },
     ],
   },
 ];

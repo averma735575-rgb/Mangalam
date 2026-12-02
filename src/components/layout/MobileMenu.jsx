@@ -94,15 +94,6 @@ export const MobileMenu = ({ isOpen, onClose }) => {
           <hr className="my-4" />
 
           <Link
-            to="/login"
-            onClick={onClose}
-            className="flex items-center justify-between rounded-xl p-3 transition-colors hover:bg-bg-secondary"
-          >
-            <span className="font-medium">My Account</span>
-            <ChevronRight size={20} />
-          </Link>
-
-          <Link
             to="/about"
             onClick={onClose}
             className="flex items-center justify-between rounded-xl p-3 transition-colors hover:bg-bg-secondary"
